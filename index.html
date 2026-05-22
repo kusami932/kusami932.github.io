@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jongwon — Portfolio</title>
+  <meta name="description" content="Personal portfolio and blog." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --line: #eeeeee;
+      --card: #d9d9d9;
+      --accent: #ec5aaa;
+      --max-width: 1040px;
+      --nav-height: 88px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .site-header {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      gap: 56px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 0;
+      height: 2px;
+      background: var(--text);
+      transition: width 180ms ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      width: 100%;
+    }
+
+    main {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: 1.12;
+      letter-spacing: -0.065em;
+      font-weight: 500;
+      max-width: 960px;
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 96px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .about-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .portrait-stack {
+      position: relative;
+      height: 440px;
+    }
+
+    .portrait {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 360px;
+      background: var(--card);
+    }
+
+    .accent-square {
+      position: absolute;
+      left: 190px;
+      top: 250px;
+      width: 230px;
+      height: 185px;
+      background: var(--accent);
+      z-index: -1;
+    }
+
+    .about-copy h2,
+    .writing-entry h2 {
+      margin: 0 0 24px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+
+    .about-copy p,
+    .writing-entry p,
+    .project-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #222;
+    }
+
+    .projects-section {
+      min-height: 100vh;
+      padding: 96px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .project-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 72px 34px;
+    }
+
+    .project-tile {
+      height: 140px;
+      background: var(--card);
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .project-tile:hover {
+      transform: translateY(-4px);
+      opacity: 0.8;
+    }
+
+    .writings-section {
+      min-height: 100vh;
+      padding: 96px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .writing-list {
+      width: min(760px, 100%);
+      display: grid;
+      gap: 64px;
+    }
+
+    .writing-entry {
+      text-align: center;
+    }
+
+    .project-list-section {
+      min-height: 100vh;
+      padding: 96px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-list {
+      width: min(920px, 100%);
+      display: grid;
+      gap: 64px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .project-thumb {
+      height: 150px;
+      background: var(--card);
+    }
+
+    .project-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .footer {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .site-header {
+        height: 72px;
+      }
+
+      .nav {
+        gap: 28px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 72px);
+      }
+
+      .about-layout,
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-stack {
+        height: 360px;
+      }
+
+      .portrait {
+        width: 280px;
+        height: 280px;
+      }
+
+      .accent-square {
+        left: 150px;
+        top: 210px;
+        width: 180px;
+        height: 140px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      main,
+      .footer {
+        width: min(100% - 32px, var(--max-width));
+      }
+
+      .nav {
+        gap: 20px;
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 16vw, 72px);
+      }
+
+      .section,
+      .projects-section,
+      .writings-section,
+      .project-list-section {
+        padding: 72px 0;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-tile {
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#writings">Writings</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Home">
+      <h1>How Things Look,<br />How Things Work</h1>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="about-layout">
+        <div class="portrait-stack" aria-hidden="true">
+          <div class="portrait"></div>
+          <div class="accent-square"></div>
+        </div>
+
+        <div class="about-copy">
+          <h2 id="about-title">How things look, how things work</h2>
+          <p>
+            I am a computer science student interested in graphics, interaction,
+            game development, and visual systems. I like building projects that
+            connect how something feels on screen with how it works underneath.
+          </p>
+          <p>
+            This site is a small archive of my projects, experiments, writings,
+            and learning notes as I explore game technology, computer graphics,
+            UI/UX, and interactive tools.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="project-grid" aria-label="Project thumbnails">
+        <a class="project-tile" href="#project-1" aria-label="Project 1"></a>
+        <a class="project-tile" href="#project-2" aria-label="Project 2"></a>
+        <a class="project-tile" href="#project-3" aria-label="Project 3"></a>
+        <a class="project-tile" href="#project-4" aria-label="Project 4"></a>
+        <a class="project-tile" href="#project-5" aria-label="Project 5"></a>
+        <a class="project-tile" href="#project-6" aria-label="Project 6"></a>
+        <a class="project-tile" href="#project-7" aria-label="Project 7"></a>
+        <a class="project-tile" href="#project-8" aria-label="Project 8"></a>
+        <a class="project-tile" href="#project-9" aria-label="Project 9"></a>
+      </div>
+    </section>
+
+    <section class="project-list-section" aria-label="Project descriptions">
+      <div class="project-list">
+        <article class="project-card" id="project-1">
+          <div class="project-thumb" aria-hidden="true"></div>
+          <div>
+            <h3>Project Title</h3>
+            <p>
+              A short description of the project. Explain what you built, what
+              problem or question motivated it, what tools you used, and what you
+              learned from making it.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card" id="project-2">
+          <div class="project-thumb" aria-hidden="true"></div>
+          <div>
+            <h3>Project Title</h3>
+            <p>
+              A short description of another project. Replace the gray box with a
+              screenshot, GIF, or video thumbnail once the project is ready.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card" id="project-3">
+          <div class="project-thumb" aria-hidden="true"></div>
+          <div>
+            <h3>Project Title</h3>
+            <p>
+              Keep each project summary concise on the index page. Later, each
+              card can link to a longer case-study page.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="writings-section" id="writings" aria-labelledby="writings-title">
+      <div class="writing-list">
+        <article class="writing-entry">
+          <h2 id="writings-title">How things look, how things work</h2>
+          <p>
+            A short preview of a writing post. This could be a devlog, research
+            note, reading response, project reflection, or technical breakdown.
+          </p>
+        </article>
+
+        <article class="writing-entry">
+          <h2>How things look, how things work</h2>
+          <p>
+            Another writing preview. Later, you can make each title link to a
+            separate post page, or keep writings as one long archive page.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Jongwon. Built with HTML and CSS. Hosted on GitHub Pages.
+  </footer>
+
+  <script>
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    const links = [...document.querySelectorAll('.nav a')];
+    const sections = links.map((link) => document.querySelector(link.getAttribute('href')));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeLink = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+          links.forEach((link) => link.classList.remove('active'));
+          if (activeLink) activeLink.classList.add('active');
+        });
+      },
+      { threshold: 0.45 }
+    );
+
+    sections.forEach((section) => {
+      if (section) observer.observe(section);
+    });
+  </script>
+</body>
+</html>
